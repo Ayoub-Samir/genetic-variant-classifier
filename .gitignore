@@ -1,0 +1,31 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.venv/
+.deps/
+
+*.log
+
+# Local/private data
+data/raw/*.csv
+!data/raw/.gitkeep
+
+# Generated experiment artifacts
+outputs/**
+!outputs/
+!outputs/weighted_optuna/
+!outputs/weighted_optuna/reports/
+!outputs/weighted_optuna/reports/audit_summary.csv
+!outputs/weighted_optuna/reports/cv_results_all.csv
+!outputs/weighted_optuna/reports/stress_test_results_all.csv
+!outputs/weighted_optuna/reports/per_run_results_all.csv
+!outputs/weighted_optuna/reports/aggregate_results_all.csv
+!outputs/weighted_optuna/reports/final_model_selection.csv
+!outputs/weighted_optuna/reports/final_model_selection_by_mean.csv
+!outputs/weighted_optuna/plots/
+!outputs/weighted_optuna/plots/*.png
+!outputs/weighted_optuna/plots/plot_manifest.json

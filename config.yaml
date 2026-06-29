@@ -1,0 +1,79 @@
+project:
+  random_seed: 42
+  seed_list: [42]
+  label_col: Label
+  id_col: Variant_ID
+  stress_split_policy: fixed_global
+  verbose: false
+  n_jobs: -1
+  force_recompute: true
+
+datasets:
+  MASTER:
+    path: "data/raw/master_variants.csv"
+    stress_test_counts:
+      1: 430
+      0: 627
+    cv:
+      folds: 5
+      repeats: 1
+      shuffle: true
+    optuna_trials: 100
+  KANSER:
+    path: "data/raw/cancer_variants.csv"
+    stress_test_counts:
+      1: 77
+      0: 100
+    cv:
+      folds: 5
+      repeats: 3
+      shuffle: true
+    optuna_trials: 100
+  PAH:
+    path: "data/raw/pah_variants.csv"
+    stress_test_counts:
+      1: 78
+      0: 52
+    cv:
+      folds: 5
+      repeats: 3
+      shuffle: true
+    optuna_trials: 100
+  CFTR:
+    path: "data/raw/cftr_variants.csv"
+    stress_test_counts:
+      1: 15
+      0: 15
+    cv:
+      folds: 3
+      repeats: 5
+      shuffle: true
+    optuna_trials: 100
+
+models: [catboost, lightgbm, xgboost]
+
+threshold:
+  min: 0.05
+  max: 0.999
+  step: 0.001
+
+optimization:
+  optuna_objective_metric: target_weighted_f1
+  threshold_metric: target_weighted_f1
+  threshold_weight_policy: target_prior
+  training_sample_weight_policy: target_prior
+
+quick_mode:
+  n_trials: 5
+  max_runs: 1
+  datasets: [MASTER, KANSER, PAH, CFTR]
+  models: [catboost, lightgbm, xgboost]
+
+outputs:
+  root: outputs/weighted_optuna
+  audit: outputs/weighted_optuna/audit
+  splits: outputs/weighted_optuna/splits
+  optuna_studies: outputs/weighted_optuna/optuna_studies
+  models: outputs/weighted_optuna/models
+  reports: outputs/weighted_optuna/reports
+  predictions: outputs/weighted_optuna/predictions

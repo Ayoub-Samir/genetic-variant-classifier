@@ -1,0 +1,19 @@
+{
+  "output_root": "outputs/weighted_optuna",
+  "source_reports": [
+    "outputs/weighted_optuna/reports/per_run_results_all.csv",
+    "outputs/weighted_optuna/reports/stress_test_results_all.csv",
+    "outputs/weighted_optuna/reports/final_model_selection.csv"
+  ],
+  "plots": [
+    "outputs/weighted_optuna/plots/stress_f1_mcc_precision_recall_by_model.png",
+    "outputs/weighted_optuna/plots/stress_auc_by_model.png",
+    "outputs/weighted_optuna/plots/cv_vs_stress_f1_by_model.png",
+    "outputs/weighted_optuna/plots/false_positive_false_negative_by_model.png",
+    "outputs/weighted_optuna/plots/confusion_counts_stacked_by_model.png",
+    "outputs/weighted_optuna/plots/thresholds_and_predicted_positive_rate_by_model.png",
+    "outputs/weighted_optuna/plots/final_selected_model_by_dataset.png",
+    "outputs/weighted_optuna/plots/stress_f1_heatmap.png",
+    "outputs/weighted_optuna/plots/stress_mcc_heatmap.png"
+  ]
+}
